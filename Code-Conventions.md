@@ -58,7 +58,9 @@ const camelCaseVariable = "This looks good"
 }
 ```
 #### C#
-_todo_
+##### Naming rules
+Naming rules follow [Microsoft’s C# naming guidelines](https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/naming-guidelines). Where Microsoft’s naming guidelines are unspecified (e.g. private and local variables), rules are taken from the [CoreFX C# coding guidelines](https://github.com/dotnet/runtime/blob/master/docs/coding-guidelines/coding-style.md)
+
 ### No Magic numbers
 This is numbers directly in the functions that serve a specific value.
 ``` python 
