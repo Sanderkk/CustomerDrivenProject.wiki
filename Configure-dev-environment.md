@@ -26,7 +26,8 @@ Go to the `/backend/src` directory
 `` dotnet restore ``
 - Then you can run the backend with the command
 `` dotnet run watch ``
-The api is now running at port 5000
+The api is now running at port 5000.
+Access to playground for testing out a query is on domain:5000/playground.
 
 #### Running tests
 Go to `/backend` where the sln file is located.
