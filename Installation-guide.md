@@ -32,6 +32,7 @@ With this the database configuration is completed. If you do not know how to acc
 
 ### Backend
 - dir -> ./backend
+
 The backend can be deployed locally in development using .Net. To accomplish this, the shell scripts ``ServerStart.bat`` and ``ServerStart.sh`` can be used for this (depending on the operating system). This require .Net core 3.1 to be installed on the system.
 This should launch the api on localhost, port 5000 for http, and 5001 for https by default.
 #### Required configuration of settings
@@ -39,10 +40,38 @@ For the backend to run as it is suposed to, there needs to be a few changes done
 The variable ``DatabaseConnectionString`` under ``DatabaseConfig`` needs to be altered to connect to the database configured over. A such connection string should be on this format: ``Host=<databaseHost>;Username=<username>;Password=<password>;Database=<databaseName>``, given that PostgreSQL is served over the default port 5432. An example of a connection string is: ``Host=localhost;Username=testuser;Password=testpassword;Database=fishfarm``.
 
 The same config file must edit the config of the ``AAD`` configuration as well. This is the required configuration used for enabling authentication of the api through azure authentication.
-The ResourceId and TenantId needs to be configured. ResourceId should be on the form: `` "api://<clientId>" ``
+The ResourceId and TenantId needs to be configured. ResourceId should be on the form: `` "api://<clientId>" ``.
+These values should be from the API-project. These will be introduced in the azure section below.
 
 ### Frontend
-TODO:
+- dir: ./frontend/src
+
+The frontend application can be run localy with the react development server. For this, the Node and npm software is required.
+1. First install the required node packages for the project. This is done with the command ``npm install --save``
+2. Start the react development server to serve the client at port 3013, using the command `` npm start ``
+#### Required configuration of settings
+The client application connects to the api. This connection is defined as 
+TODO: How to best configure frontend so it is only nessesary one place. API connection string and Azure auth config.
 
 ### Azure 
-TODO:
+TODO: How was the configuration done in azure for this project, and how do you reproduce it?
+
+## Deploy
+The project deployment was accomplished through the use of docker.
+### Build release versions
+#### Backend
+To deploy the backend, we compile the project for production. This is done in two simple steps:
+1. Restore the nuget packages of the application using ``dotnet restore``
+2. Compile a release version of the project using the command ``dotnet publish -c Release``
+This will result in a ``bin/Release`` directory with the build files.
+#### Frontend
+We then need to compile the frontend application. This is also done in two steps.
+1. Installing the needed packages for the application using the command ``npm install``.
+2. Build the release version using the command ``npm run build``
+This results the build of the frontend application with the compiled frontend under the ``build`` folder.
+### Dockerize and deploy
+When both the backend and frontend is compiled, we can use docker to build images for these two services.
+The backend application is based on the .Net docker image ``mcr.microsoft.com/dotnet/core/aspnet:3.1``, while the frontend image use the Nginx image ``nginx:1.16.0-alpine``.
+We build and deploy these localy using docker-compose. The file ``docker-compose.yml`` contains the docker configuration like, what ports to open and so forth.
+
+The images are built with the command `` docker-compose up -d --build ``
