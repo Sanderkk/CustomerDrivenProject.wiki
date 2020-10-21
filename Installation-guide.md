@@ -54,7 +54,10 @@ TODO: How to best configure frontend so it is only nessesary one place. API conn
 ## Azure 
 TODO: How was the configuration done in azure for this project, and how do you reproduce it?
 
-# Deploy
+
+
+
+# Deploy in production
 The project deployment was accomplished through the use of docker.
 ## Build release versions
 ### Backend
@@ -69,7 +72,33 @@ We then need to compile the frontend application. This is also done in two steps
 This results the build of the frontend application with the compiled frontend under the ``build`` folder.
 ## Dockerize and deploy
 When both the backend and frontend is compiled, we can use docker to build images for these two services.
-The backend application is based on the .Net docker image ``mcr.microsoft.com/dotnet/core/aspnet:3.1``, while the frontend image use the Nginx image ``nginx:1.16.0-alpine``.
-We build and deploy these localy using docker-compose. The file ``docker-compose.yml`` contains the docker configuration like, what ports to open and so forth.
+The docker images to be compiled is defined in different "dockerfile" files.  
 
-The images are built with the command `` docker-compose up -d --build ``
+The backend application is based on the .Net docker image ``mcr.microsoft.com/dotnet/core/aspnet:3.1`` and uses the production compiled files from the publish command above.
+
+The frontend image use the Nginx image ``nginx:1.16.0-alpine``. The nginx configuration used can be found under the nginx directory. This config file is used as the config file for nginx hosted with docker.
+
+We build and deploy these locally using docker-compose.
+The file ``docker-compose.yml`` contains the configuration of the compose.
+The images are built with the command `` docker-compose up -d --build ``.
+
+## Configure
+### Nginx
+The frontend is served with nginx and docker. The configuration of nginx is done through one of the two ``.conf`` files in the ``nginx`` directory.
+The ``nginx.localhost.conf`` adds a nginx configuration for serving the react frontend over http.
+The ``nginx.prod.conf```configures nginx to serve the frontend client over https, and thus needs the correct ssl certificates that we do not supply here, as they are domain spesific.
+For spinning up the client on the localhost, the first of the configurations is preffered.
+
+### Backend and frontend
+The frontend and backend applications needs to be configured in the same was as for deploying in development. The backend configuration is done through the ``appsettings.json`` file under ``./backend/src``, and the frontend is configured as in developemnt.
+For what to configure, look under deploying in development.
+
+### Docker
+For configuration of the created docker images, the two dockerfiles can be configured, but this is not nessesary.
+The creation and start of the containers are configured with the ``docker-compose.yml`` file at root level.
+If this is left as it, the frontend will be served as a container at port 3013, and the backend will be served at port 3014.
+
+# Shortcuts
+There are written two scripts for ease of use when deploying the solution in either production or development.
+TODO: Write the shell scripts
+
