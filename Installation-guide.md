@@ -1,28 +1,26 @@
-# Installation guide
-
-## Stack
+# Stack
 The project is build using Microsoft .Net core v-3.1, and react, with a PostgreSQL Timescale database. For deployment of the porject, docker is used, with nginx for serving the frontend application.
 
-## Program dependencies and requirements
+# Program dependencies and requirements
 We list the required software for running this application, with links for where to download these.
-### .NET core 3.1
+## .NET core 3.1
 The backend is build using .Net core version 3.1, and this is needed for running the application development server, and for compiling the release version for deploying the backend with docker.
 The required software can be downloaded from [here](https://dotnet.microsoft.com/download/dotnet/current).
-### Node
+## Node
 Node is required for running the frontend part of the project. For development of the project, the current (10.2020) lts version of node was used. This is, at the time of writing version v12.19.0, with the package manager npm of version 6.14.8.
 The required software can be downloaded from [here](https://nodejs.org/en/download/).
-### Timescale
+## Timescale
 TimescaleDB is the selected database for this project. This can be downloaded from [here](https://docs.timescale.com/latest/getting-started/installation/). But it is recommended to run this through docker using the image: timescale/timescaledb:latest-pg12. The documentation on the timescale db has a simple explanation of how to do this, along with installation on different sported systems.
 
-### Docker
+## Docker
 Docker is used for several aspects of the application. It is used in deployment of the application by creating images of the compiled code of both frontend and backend. It is also used for running the database as this is convenient for development purposes. The docker web-page has all nessesary information for installation of docker on different systems, and use of docker. This can be found [here](https://www.docker.com/)
 
-### Azure
+## Azure
 The project requires an azure account for configuring login through azure.
 
-## Deploy in development
+# Deploy in development
 The application can be deployed in development state with the use of development servers.
-### Database
+## Database
 The database can be served by installing Timescale on the development machine, or through docker.
 No matter what is used to serve the database, a few steps are required before the database can be used with the rest of the application.
 1. Create a new database for storing the data and creating the tables. This can be done with the command: ``CREATE database <DB-Name>``.
@@ -30,12 +28,12 @@ No matter what is used to serve the database, a few steps are required before th
 3. When the database and its tables is created, there needs to exist a user with access to the database. The default superuser ``postgres`` is one such valid user, but it is also possible to create your own as long as it has the correct access.
 With this the database configuration is completed. If you do not know how to accomplish some of the steps over due to a lack of experience with SQL, [the official docks for TimescaleDB](https://docs.timescale.com/latest/introduction) can be of help.
 
-### Backend
+## Backend
 - dir -> ./backend
 
 The backend can be deployed locally in development using .Net. To accomplish this, the shell scripts ``ServerStart.bat`` and ``ServerStart.sh`` can be used for this (depending on the operating system). This require .Net core 3.1 to be installed on the system.
 This should launch the api on localhost, port 5000 for http, and 5001 for https by default.
-#### Required configuration of settings
+### Required configuration of settings
 For the backend to run as it is suposed to, there needs to be a few changes done to the appsettings files under the ``src`` directory.
 The variable ``DatabaseConnectionString`` under ``DatabaseConfig`` needs to be altered to connect to the database configured over. A such connection string should be on this format: ``Host=<databaseHost>;Username=<username>;Password=<password>;Database=<databaseName>``, given that PostgreSQL is served over the default port 5432. An example of a connection string is: ``Host=localhost;Username=testuser;Password=testpassword;Database=fishfarm``.
 
@@ -43,33 +41,33 @@ The same config file must edit the config of the ``AAD`` configuration as well. 
 The ResourceId and TenantId needs to be configured. ResourceId should be on the form: `` "api://<clientId>" ``.
 These values should be from the API-project. These will be introduced in the azure section below.
 
-### Frontend
+## Frontend
 - dir: ./frontend/src
 
 The frontend application can be run localy with the react development server. For this, the Node and npm software is required.
 1. First install the required node packages for the project. This is done with the command ``npm install --save``
 2. Start the react development server to serve the client at port 3013, using the command `` npm start ``
-#### Required configuration of settings
+### Required configuration of settings
 The client application connects to the api. This connection is defined as 
 TODO: How to best configure frontend so it is only nessesary one place. API connection string and Azure auth config.
 
-### Azure 
+## Azure 
 TODO: How was the configuration done in azure for this project, and how do you reproduce it?
 
-## Deploy
+# Deploy
 The project deployment was accomplished through the use of docker.
-### Build release versions
-#### Backend
+## Build release versions
+### Backend
 To deploy the backend, we compile the project for production. This is done in two simple steps:
 1. Restore the nuget packages of the application using ``dotnet restore``
 2. Compile a release version of the project using the command ``dotnet publish -c Release``
 This will result in a ``bin/Release`` directory with the build files.
-#### Frontend
+### Frontend
 We then need to compile the frontend application. This is also done in two steps.
 1. Installing the needed packages for the application using the command ``npm install``.
 2. Build the release version using the command ``npm run build``
 This results the build of the frontend application with the compiled frontend under the ``build`` folder.
-### Dockerize and deploy
+## Dockerize and deploy
 When both the backend and frontend is compiled, we can use docker to build images for these two services.
 The backend application is based on the .Net docker image ``mcr.microsoft.com/dotnet/core/aspnet:3.1``, while the frontend image use the Nginx image ``nginx:1.16.0-alpine``.
 We build and deploy these localy using docker-compose. The file ``docker-compose.yml`` contains the docker configuration like, what ports to open and so forth.
