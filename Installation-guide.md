@@ -19,13 +19,13 @@ Docker is used for several aspects of the application. It is used in deployment 
 The project requires an azure account for configuring login through azure.
 
 # Deploy in development
-The application can be deployed in development state with the use of development servers.
+The application can be deployed in development state with the use of development servers on your local machine.
 ## Database
 The database can be served by installing Timescale on the development machine, or through docker.
 No matter what is used to serve the database, a few steps are required before the database can be used with the rest of the application.
-1. Create a new database for storing the data and creating the tables. This can be done with the command: ``CREATE database <DB-Name>``.
-2. When the database is created the new tables needs to be created. The tables and columns are defined in the ``database.sql`` file. Run this file to create the tables. The file can be run either through the use of ``psql`` commandline tool, or by running the contents of the database.sql file with sql commands from one of several different tool. One such tool is: [PostgreSQL](https://marketplace.visualstudio.com/items?itemName=ckolkman.vscode-postgres) in ``Visual Studio Code``.
-3. When the database and its tables is created, there needs to exist a user with access to the database. The default superuser ``postgres`` is one such valid user, but it is also possible to create your own as long as it has the correct access.
+1. Create a new database for storing the data and tables. This can be done with the command: ``CREATE database <DB-Name>``.
+2. When the database is created the new tables needs to be created. The tables and columns are defined in the ``database.sql`` file. Run this file in order to create the tables. The file can be run either through the use of the ``psql`` command-line tool, or by running the contents of the ``database.sql`` file with sql commands from one of several different tool. One such tool is: [PostgreSQL](https://marketplace.visualstudio.com/items?itemName=ckolkman.vscode-postgres) in ``Visual Studio Code``.
+3. When the database and its tables are created, a user with access to the database is needed. The default superuser ``postgres`` is one such user, but it is also possible to create your own as long as it has the correct access.
 With this the database configuration is completed. If you do not know how to accomplish some of the steps over due to a lack of experience with SQL, [the official docks for TimescaleDB](https://docs.timescale.com/latest/introduction) can be of help.
 
 ## Backend
@@ -33,20 +33,27 @@ With this the database configuration is completed. If you do not know how to acc
 
 The backend can be deployed locally in development using .Net. To accomplish this, the shell scripts ``ServerStart.bat`` and ``ServerStart.sh`` can be used for this (depending on the operating system). This require .Net core 3.1 to be installed on the system.
 This should launch the api on localhost, port 5000 for http, and 5001 for https by default.
+
+Start dev server
+1. ``dotnet restore``
+2. ''dotnet watch --project src/ run''
+
 ### Required configuration of settings
 For the backend to run as it is suposed to, there needs to be a few changes done to the appsettings files under the ``src`` directory.
-The variable ``DatabaseConnectionString`` under ``DatabaseConfig`` needs to be altered to connect to the database configured over. A such connection string should be on this format: ``Host=<databaseHost>;Username=<username>;Password=<password>;Database=<databaseName>``, given that PostgreSQL is served over the default port 5432. An example of a connection string is: ``Host=localhost;Username=testuser;Password=testpassword;Database=fishfarm``.
+The variable ``DatabaseConnectionString`` under ``DatabaseConfig`` needs to be altered to connect to the database configured over. A such connection string should be on this format: ``Host=<databaseHost>;Username=<username>;Password=<password>;Database=<databaseName>``, given that PostgreSQL is served over the default port 5432 on the host. An example of a connection string is: ``Host=localhost;Username=testuser;Password=testpassword;Database=fishfarm``.
 
 The same config file must edit the config of the ``AAD`` configuration as well. This is the required configuration used for enabling authentication of the api through azure authentication.
 The ResourceId and TenantId needs to be configured. ResourceId should be on the form: `` "api://<clientId>" ``.
-These values should be from the API-project. These will be introduced in the azure section below.
+Where to acquire these values is explained in the Azure sub-section below.
 
 ## Frontend
 - dir: ./frontend/src
 
-The frontend application can be run localy with the react development server. For this, the Node and npm software is required.
+The frontend application can be run locally with the react development server. For this, the Node and npm software is required.
 1. First install the required node packages for the project. This is done with the command ``npm install --save``
 2. Start the react development server to serve the client at port 3013, using the command `` npm start ``
+
+When this is done, the frontend client can be found at ``http://localhost:3013``
 ### Required configuration of settings
 The client application connects to the api. This connection is defined as 
 TODO: How to best configure frontend so it is only nessesary one place. API connection string and Azure auth config.
@@ -59,7 +66,26 @@ TODO: How was the configuration done in azure for this project, and how do you r
 
 # Deploy in production
 The project deployment was accomplished through the use of docker.
+
+## Configure
+### Nginx
+The frontend is served with nginx and docker. The configuration of nginx is done through one of the two ``.conf`` files in the ``nginx`` directory.
+The ``nginx.localhost.conf`` adds a nginx configuration for serving the react frontend over http.
+The ``nginx.prod.conf```configures nginx to serve the frontend client over https, and thus needs the correct ssl certificates that we do not supply here, as they are domain spesific.
+For spinning up the client on the localhost, the first of the configurations is preffered.
+
+### Backend and frontend
+The frontend and backend applications needs to be configured in the same was as for deploying in development. The backend configuration is done through the ``appsettings.json`` file under ``./backend/src``, and the frontend is configured as in developemnt.
+For what to configure, look under deploying in development.
+
+### Docker
+For configuration of the created docker images, the two dockerfiles can be configured, but this is not nessesary.
+The creation and start of the containers are configured with the ``docker-compose.yml`` file at root level.
+If this is left as it, the frontend will be served as a container at port 3013, and the backend will be served at port 3014.
+
+
 ## Build release versions
+**Before boulding the the release versions of the code, the applications should be configured.**
 ### Backend
 To deploy the backend, we compile the project for production. This is done in two simple steps:
 1. Restore the nuget packages of the application using ``dotnet restore``
@@ -82,23 +108,6 @@ We build and deploy these locally using docker-compose.
 The file ``docker-compose.yml`` contains the configuration of the compose.
 The images are built with the command `` docker-compose up -d --build ``.
 
-## Configure
-### Nginx
-The frontend is served with nginx and docker. The configuration of nginx is done through one of the two ``.conf`` files in the ``nginx`` directory.
-The ``nginx.localhost.conf`` adds a nginx configuration for serving the react frontend over http.
-The ``nginx.prod.conf```configures nginx to serve the frontend client over https, and thus needs the correct ssl certificates that we do not supply here, as they are domain spesific.
-For spinning up the client on the localhost, the first of the configurations is preffered.
-
-### Backend and frontend
-The frontend and backend applications needs to be configured in the same was as for deploying in development. The backend configuration is done through the ``appsettings.json`` file under ``./backend/src``, and the frontend is configured as in developemnt.
-For what to configure, look under deploying in development.
-
-### Docker
-For configuration of the created docker images, the two dockerfiles can be configured, but this is not nessesary.
-The creation and start of the containers are configured with the ``docker-compose.yml`` file at root level.
-If this is left as it, the frontend will be served as a container at port 3013, and the backend will be served at port 3014.
-
-# Shortcuts
-There are written two scripts for ease of use when deploying the solution in either production or development.
-TODO: Write the shell scripts
-
+# Populating the application with data
+To test the application, some data should be loaded into the application. To accomplish this, a python script has been written to ease this process.
+This application **...TODO: What does this script do?**
