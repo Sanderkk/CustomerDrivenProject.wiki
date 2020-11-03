@@ -9,7 +9,7 @@ The required software can be downloaded from [here](https://dotnet.microsoft.com
 ## Node
 Node is required for running the frontend part of the project. For development of the project, the current (10.2020) lts version of node was used. This is, at the time of writing version v12.19.0, with the package manager npm of version 6.14.8.
 The required software can be downloaded from [here](https://nodejs.org/en/download/).
-## Timescale
+## Timescale / PostgreSQL
 TimescaleDB is the selected database for this project. This can be downloaded from [here](https://docs.timescale.com/latest/getting-started/installation/). But it is recommended to run this through docker using the image: timescale/timescaledb:latest-pg12. The documentation on the timescale db has a simple explanation of how to do this, along with installation on different sported systems.
 
 ## Docker
@@ -18,27 +18,22 @@ Docker is used for several aspects of the application. It is used in deployment 
 ## Azure
 The project requires an azure account for configuring login through azure.
 
-# Deploy in development
-The application can be deployed in development state with the use of development servers on your local machine.
-## Database
-The database can be served by installing Timescale on the development machine, or through docker.
-No matter what is used to serve the database, a few steps are required before the database can be used with the rest of the application.
-1. Create a new database for storing the data and tables. This can be done with the command: ``CREATE database <DB-Name>``.
-2. When the database is created the new tables needs to be created. The tables and columns are defined in the ``database.sql`` file. Run this file in order to create the tables. The file can be run either through the use of the ``psql`` command-line tool, or by running the contents of the ``database.sql`` file with sql commands from one of several different tool. One such tool is: [PostgreSQL](https://marketplace.visualstudio.com/items?itemName=ckolkman.vscode-postgres) in ``Visual Studio Code``.
-3. When the database and its tables are created, a user with access to the database is needed. The default superuser ``postgres`` is one such user, but it is also possible to create your own as long as it has the correct access.
-With this the database configuration is completed. If you do not know how to accomplish some of the steps over due to a lack of experience with SQL, [the official docks for TimescaleDB](https://docs.timescale.com/latest/introduction) can be of help.
+## Python
+Python v3.6+ is needed for running the python program for automatically populating the database with som test data. This is to simplify the testing process of the program.
 
-## Backend
-- dir -> ./backend
+# Running in development
+The application can run or be deployed in development state with the use of development servers on your local machine. We will show how to run the application both with development server and setting it up with the use of docker.
 
-The backend can be deployed locally in development using .Net. To accomplish this, the shell scripts ``ServerStart.bat`` and ``ServerStart.sh`` can be used for this (depending on the operating system). This require .Net core 3.1 to be installed on the system.
-This should launch the api on localhost, port 5000 for http, and 5001 for https by default.
+## Configuration
 
-Start dev server
-1. ``dotnet restore``
-2. ''dotnet watch --project src/ run''
+### Azure configuration 
+TODO: How was the configuration done in azure for this project, and how do you reproduce it? Ask Turid
 
-### Required configuration of settings
+### Frontend config
+The client application connects to the api. This connection is defined as 
+TODO: How to best configure frontend so it is only nessesary one place. API connection string and Azure auth config.
+
+### Backend config
 For the backend to run as it is suposed to, there needs to be a few changes done to the appsettings files under the ``src`` directory.
 The variable ``DatabaseConnectionString`` under ``DatabaseConfig`` needs to be altered to connect to the database configured over. A such connection string should be on this format: ``Host=<databaseHost>;Username=<username>;Password=<password>;Database=<databaseName>``, given that PostgreSQL is served over the default port 5432 on the host. An example of a connection string is: ``Host=localhost;Username=testuser;Password=testpassword;Database=fishfarm``.
 
@@ -46,68 +41,107 @@ The same config file must edit the config of the ``AAD`` configuration as well. 
 The ResourceId and TenantId needs to be configured. ResourceId should be on the form: `` "api://<clientId>" ``.
 Where to acquire these values is explained in the Azure sub-section below.
 
+## Database
+The database can be served by installing Timescale on the development machine, or through docker.
+It is up to you what you with to use, but this tutorial is going to show how to do this with docker in a few easy steps.
+1. Create the docker container of timescale db
+(This creates the init the database and creates a superuser postgres with password "password", + exposes the default postgress port 5432)
+
+    ``
+    docker run -d --name timescaledb -p 5432:5432 -e POSTGRES_PASSWORD=password timescale/timescaledb:1.7.4-pg12
+    ``
+2. When the container is created, hook into the container to run psql commands. This is done with the command
+
+    `` docker exec -it timescaledb psql -U postgres ``
+
+3. When connected to postgres, create a new database where the data and models should be stored. We will create the database `FishFarm` using the following command
+
+    ``CREATE DATABASE FishFarm;``
+
+4. For using the database, a user with access is needed. We will here use the default superuser. This is not recommended for a production case, but will work great in our prototype application.
+
+5. We then need to create the data tables. The tables are defined in the `database.sql` file under `backend/src/Database/database.sql`. We use this sql script for creating the tables. The `database.sql` file should be in the current directory of the interactive terminal used for this. Then run the command below to create the needed tables.
+
+    `` docker exec -i timescaledb psql -U postgres -d fishfarm < database.sql ``
+
+When this is done, the database fishfarm should be available at `localhost` port `5432`, with the needed tables created.
+
+## Backend
+The backend application is located under the backend directory.
+It is developed using .Net version 3.1, and this is therefor needed to run the backend.
+To run the backend, run the commands given below when located in the `backend` directory of the project.
+1. ``dotnet restore``
+2. ``dotnet watch --project src/ run``
+
+This starts the development server of the backend, serving the GraphQL api with `http` at [http://localhost:5000](http://localhost:5000) and `https` at [https://localhost:5001](https://localhost:5001) by default.
+
+The api also serves a web interface with endpoint documentation and interaction. This can be accessed at the `/playground` path, [http://localhost:5000/playground](http://localhost:5000/playground).
+
+
 ## Frontend
-- dir: ./frontend/src
 
 The frontend application can be run locally with the react development server. For this, the Node and npm software is required.
-1. First install the required node packages for the project. This is done with the command ``npm install --save``
-2. Start the react development server to serve the client at port 3013, using the command `` npm start ``
+To run the development server, run the commands given below.
+1. ``npm install --save``
+2. `` npm start ``
 
-When this is done, the frontend client can be found at ``http://localhost:3013``
-### Required configuration of settings
-The client application connects to the api. This connection is defined as 
-TODO: How to best configure frontend so it is only nessesary one place. API connection string and Azure auth config.
-
-## Azure 
-TODO: How was the configuration done in azure for this project, and how do you reproduce it?
-
-
+When this is done, the frontend client is hosted localy at post `3013`, found at [http://localhost:3013](http://localhost:3013).
 
 
 # Deploy in production
 The project deployment was accomplished through the use of docker.
 
 ## Configure
+### Azure
+The azure config is the same as in the development configuration, without the exception of the return path.
+TODO: Add this
+
 ### Nginx
 The frontend is served with nginx and docker. The configuration of nginx is done through one of the two ``.conf`` files in the ``nginx`` directory.
 The ``nginx.localhost.conf`` adds a nginx configuration for serving the react frontend over http.
 The ``nginx.prod.conf```configures nginx to serve the frontend client over https, and thus needs the correct ssl certificates that we do not supply here, as they are domain spesific.
-For spinning up the client on the localhost, the first of the configurations is preffered.
 
 ### Backend and frontend
-The frontend and backend applications needs to be configured in the same was as for deploying in development. The backend configuration is done through the ``appsettings.json`` file under ``./backend/src``, and the frontend is configured as in developemnt.
-For what to configure, look under deploying in development.
+The frontend and backend applications needs to be configured in the same way as for deploying in development. The backend configuration is done through the ``appsettings.json`` file under ``./backend/src``, and the frontend is configured as in development.
+Check this [here](##Configuration).
 
 ### Docker
 For configuration of the created docker images, the two dockerfiles can be configured, but this is not nessesary.
 The creation and start of the containers are configured with the ``docker-compose.yml`` file at root level.
-If this is left as it, the frontend will be served as a container at port 3013, and the backend will be served at port 3014.
+With the current configuration the frontend will be served as a container at port 3013, and the backend will be served at port 3014.
 
 
 ## Build release versions
-**Before boulding the the release versions of the code, the applications should be configured.**
 ### Backend
-To deploy the backend, we compile the project for production. This is done in two simple steps:
-1. Restore the nuget packages of the application using ``dotnet restore``
-2. Compile a release version of the project using the command ``dotnet publish -c Release``
-This will result in a ``bin/Release`` directory with the build files.
+To deploy the backend, we compile the project for production. This is done in two simple steps with the commands below. (Assumes the current directory is `backend/src/` )
+1. ``dotnet restore``
+2. ``dotnet publish -c Release``
+
+This results in compiling the project for deployment, and the build files can be found under `backend/src/bin/Release`.
 ### Frontend
-We then need to compile the frontend application. This is also done in two steps.
-1. Installing the needed packages for the application using the command ``npm install``.
-2. Build the release version using the command ``npm run build``
-This results the build of the frontend application with the compiled frontend under the ``build`` folder.
+To deploy the frontend with nginx we need to compile the react application. This is done with two simple commands, as shows below. (Assumes the current directory is `frontend/src/` )
+
+1. ``npm install``
+2. ``npm run build``
+
+The result of this compilation is the compiled project at `frontend/src/build`. 
 ## Dockerize and deploy
-When both the backend and frontend is compiled, we can use docker to build images for these two services.
+When both the backend and frontend are compiled, we can use docker to build images for these two services.
 The docker images to be compiled is defined in different "dockerfile" files.  
 
-The backend application is based on the .Net docker image ``mcr.microsoft.com/dotnet/core/aspnet:3.1`` and uses the production compiled files from the publish command above.
+The backend application is based on the .Net docker image ``mcr.microsoft.com/dotnet/core/aspnet:3.1`` and uses the compiled files from the publish command above.
 
 The frontend image use the Nginx image ``nginx:1.16.0-alpine``. The nginx configuration used can be found under the nginx directory. This config file is used as the config file for nginx hosted with docker.
 
-We build and deploy these locally using docker-compose.
+The backend can be served with docker as defined under the development section. See [here](#Database).
+
+We build and deploy the frontend and backend locally using docker-compose.
 The file ``docker-compose.yml`` contains the configuration of the compose.
 The images are built with the command `` docker-compose up -d --build ``.
 
+When this is done, the application should ba available. The frontend at [http://localhost:3013](http://localhost:3013) and the backend at [http://localhost:3014](http://localhost:3014).
+
 # Populating the application with data
-To test the application, some data should be loaded into the application. To accomplish this, a python script has been written to ease this process.
-This application **...TODO: What does this script do?**
+To test the application, there were created a python script for populating the database with some metadata.
+
+TODO: Ask Emanuele 
