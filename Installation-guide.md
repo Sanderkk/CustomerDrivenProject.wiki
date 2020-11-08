@@ -1,5 +1,5 @@
 # Stack
-The project is build using Microsoft .Net core v-3.1, and react, with a PostgreSQL Timescale database. For deployment of the porject, docker is used, with nginx for serving the frontend application.
+The project is build using Microsoft .Net core v-3.1, and react, with a PostgreSQL Timescale database. For deployment of the project, docker is used, with nginx for serving the frontend application.
 
 # Program dependencies and requirements
 We list the required software for running this application, with links for where to download these.
@@ -13,7 +13,7 @@ The required software can be downloaded from [here](https://nodejs.org/en/downlo
 TimescaleDB is the selected database for this project. This can be downloaded from [here](https://docs.timescale.com/latest/getting-started/installation/). But it is recommended to run this through docker using the image: timescale/timescaledb:latest-pg12. The documentation on the timescale db has a simple explanation of how to do this, along with installation on different sported systems.
 
 ## Docker
-Docker is used for several aspects of the application. It is used in deployment of the application by creating images of the compiled code of both frontend and backend. It is also used for running the database as this is convenient for development purposes. The docker web-page has all nessesary information for installation of docker on different systems, and use of docker. This can be found [here](https://www.docker.com/)
+Docker is used for several aspects of the application. It is used in deployment of the application by creating images of the compiled code of both frontend and backend. It is also used for running the database as this is convenient for development purposes. The docker web-page has all nessesary information for installation of docker on different systems, and use of docker. This can be found [here](https://www.docker.com/).
 
 ## Azure
 The project requires an azure account for configuring login through azure.
@@ -28,27 +28,27 @@ The application can run or be deployed in development state with the use of deve
 
 ## Configuration
 
-### Azure configuration 
+### **Azure configuration** 
 The azure configuration is done in the [azure portal](https://portal.azure.com/#home).
 We will now show how to set up projects for verification with azure.
 First, select `Azure Active Directory`, to get to the portal.
 - image 1
 
-#### Groups
+#### **Groups**
 Under the `Groups` tab to the left we will need to create 3 new groups. This is done with the `new group` button at the top.
-These groups must be of type security, and the names are listed below.
+These groups must be of type ``security``, and the names are listed below.
 1. Customer
 2. Engineer
 3. Researcher
 
-#### Users
+#### **Users**
 For the application to be accessable, users must first be invited.
 Select the tab `Users`. create a new user with the `New user` button.
 Select the `Invite user` and enter the name and email of the user.
 After this, the user groups needs to be added. Under `groups and roles` add groups to users.
 To access all features of the application you should add all the groups to the user.
 
-#### Register API application
+#### **Register API application**
 We then need to register the API application.
 Select the tab `App registrations` to the left.
 Register the new app with the `New Registration` button at the top. 
@@ -61,7 +61,7 @@ When prompted for the `Application ID URI` select the default.
 We will add two scopes; scope names `access_as_user` and `User.Read`.
 Select `Admins and Users` under "Who can consent?".
 
-#### Register client application
+#### **Register client application**
 We will register a secound application for this to work. This time it is the client application.
 Select a name, single tennant and no redirect uri.
 
@@ -74,7 +74,7 @@ Then change the supported account types from single tenant, to multitenant.
 We then need to add API-permissions for the client application.
 Select the `API permissions` tab, and use the `Add a permission` button at the top. 
 Under `APIs my organization uses` select the API application created above and allow for `access_as_user` and `User.Read` permissions.
-When this is done, be shure to grant the permissions with the `Grant admin consent ...` button next to the `Add permissions` button.
+When this is done, be shure to grant the permissions with the `Grant admin consent` button next to the `Add permissions` button.
 
 
 We then need to configure the token. Select the `Token configuration` tab. 
@@ -95,10 +95,10 @@ The configuration is done in the `appsettings.json` file under `frontend/src/src
 
 The `apiUri` defines the location of the backend API. By following this guide, this will be at `http://localhost:5000`.
 
-The `AAD` defines the azure configuration. These values were configured in section [Azure configuration](###Azure-configuration)
+The `AAD` defines the azure configuration. These values were configured in section [Azure configuration](###Azure-configuration).
 The Azure config values are explained in the `Azure configuration` section above.
 - `ClientId` is the value of the client id of the client application registered.
-- `Authority` is composed of `https://login.microsoftonline.com/`, followed by the client application `Application (client) ID`.
+- `Authority` is composed of `https://login.microsoftonline.com/`, followed by the client application `TennantId`.
 - `RedirectUri` is the same as deffined in the client application. If the guide above is followed this should be `https://localhost:3013`.
 
 - `Scopes` should be a list of the registered API application from azure. In this case this is the `Application ID URI` of the API application, followed by the scopes `user.read` and `access_as_user`. An example of this is given here: `api://0ea5e8ad-2ac5-4ea4-bb39-74213a21e4f4/user.read`.
@@ -137,7 +137,7 @@ It is up to you what you with to use, but this tutorial is going to show how to 
 
     `` docker exec -i timescaledb psql -U postgres -d fishfarm < database.sql ``
 
-    *NB! This command will  not work in powershell nativly. I sugguest using "WLS" or "CMD" to run this command as the piping method "<" is not supported in powershell.*
+    *NB! This command will  not work in powershell natively. I sugguest using "WLS" or "CMD" to run this command on windows. This is because the piping method "<" is not supported in powershell.*
 
 When this is done, the database fishfarm should be available at `localhost` port `5432`, with the needed tables created.
 
@@ -171,7 +171,7 @@ The project deployment was accomplished through the use of docker.
 ## Configure
 ### Azure
 The azure config is the same as in the development configuration, without the exception of the return path.
-TODO: Add return path 
+The return uri must be configured for the system where the project is deployed. Se [Register API application](####Register-API-application) under dev config for how to do this.
 
 ### Nginx
 The frontend is served with nginx and docker. The configuration of nginx is done through one of the two ``.conf`` files in the ``nginx`` directory.
