@@ -236,6 +236,7 @@ When this is done, the application should be available. The frontend at [http://
 
 # Populating the application with data
 To test the application, there were created a python script for populating the database with some metadata.
-This is done with a python script located under `backend/scripts/metadata`.
-The data files for this script to run is supplied in the `data` sub-directory.
+This is done with a python script located under the `backend/scripts/metadata` directory.
+The data files for the script to run is supplied in the `data` sub-directory.
 The python dependencies are defined in the `requirements.txt` file.
+Running the `insert_metadata.py` script then automaticaly populates the database with metadata.
