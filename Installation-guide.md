@@ -1,19 +1,16 @@
-# Stack
-The project is build using Microsoft .Net core v-3.1, and react, with a PostgreSQL Timescale database. For deployment of the project, docker is used, with nginx for serving the frontend application.
-
 # Program dependencies and requirements
-We list the required software for running this application, with links for where to download these.
+We list the required software for running this application, with links for where to download the software.
 ## .NET core 3.1
-The backend is build using .Net core version 3.1, and this is needed for running the application development server, and for compiling the release version for deploying the backend with docker.
+The back end is buildt using .Net core version 3.1, and this is needed for running the application development server, and release compilation.
 The required software can be downloaded from [here](https://dotnet.microsoft.com/download/dotnet/current).
 ## Node
-Node is required for running the frontend part of the project. For development of the project, the current (10.2020) lts version of node was used. This is, at the time of writing version v12.19.0, with the package manager npm of version 6.14.8.
+Node is required for running the project front end. Development is done with the current (10.2020) lts version of node which, at the time of writing, version v12.19.0, with the package manager npm of version 6.14.8.
 The required software can be downloaded from [here](https://nodejs.org/en/download/).
 ## Timescale / PostgreSQL
-TimescaleDB is the selected database for this project. This can be downloaded from [here](https://docs.timescale.com/latest/getting-started/installation/). But it is recommended to run this through docker using the image: timescale/timescaledb:latest-pg12. The documentation on the timescale db has a simple explanation of how to do this, along with installation on different sported systems.
+TimescaleDB is the selected database for this project. It can be downloaded from [here](https://docs.timescale.com/latest/getting-started/installation/). It is recommended to run this through docker using the image: timescale/timescaledb:latest-pg12.
 
 ## Docker
-Docker is used for several aspects of the application. It is used in deployment of the application by creating images of the compiled code of both frontend and backend. It is also used for running the database as this is convenient for development purposes. The docker web-page has all nessesary information for installation of docker on different systems, and use of docker. This can be found [here](https://www.docker.com/).
+Docker is used for several aspects of the application. It is used for deployment of the application, as well as for running the database as this is convenient for development purposes. The docker web-page has all nessesary information for installation of docker on different systems, and use of docker. This can be found [here](https://www.docker.com/).
 
 ## Azure
 The project requires an azure account for configuring login through azure.
@@ -22,9 +19,8 @@ The project requires an azure account for configuring login through azure.
 Python v3.6+ is needed for running the python program for automatically populating the database with som test data. This is to simplify the testing process of the program.
 
 # Running in development
-The application can run or be deployed in development state with the use of development servers on your local machine. We will show how to run the application both with development server and setting it up with the use of docker.
-
-
+The application can run or be deployed in a development state with the use of development servers on your local machine.
+Python can be downloaded from [here](https://www.python.org/).
 
 ## Configuration
 
@@ -32,7 +28,6 @@ The application can run or be deployed in development state with the use of deve
 The azure configuration is done in the [azure portal](https://portal.azure.com/#home).
 We will now show how to set up projects for verification with azure.
 First, select `Azure Active Directory`, to get to the portal.
-- image 1
 
 #### **Groups**
 Under the `Groups` tab to the left we will need to create 3 new groups. This is done with the `new group` button at the top.
@@ -41,33 +36,43 @@ These groups must be of type ``security``, and the names are listed below.
 2. Engineer
 3. Researcher
 
+The Ids of these groups are needed in the configuration of the front end later in the configuration.
+
 #### **Users**
 For the application to be accessable, users must first be invited.
-Select the tab `Users`. create a new user with the `New user` button.
-Select the `Invite user` and enter the name and email of the user.
+Select the tab `Users` (To the left, right above groups), and create a new user with the `New user` button.
+Select the `Invite user` option and enter the name and email of the user.
 After this, the user groups needs to be added. Under `groups and roles` add groups to users.
 To access all features of the application you should add all the groups to the user.
 
 #### **Register API application**
 We then need to register the API application.
-Select the tab `App registrations` to the left.
+Select the tab `App registrations` from the menu to the left, located half way down the list.
 Register the new app with the `New Registration` button at the top. 
 
 This will be the API-application registration. Register a name, single tenant, and no redirect URI.
+When the application i registered we are redirected to a new page for configuring this application.
 
-We then need to expose the api. This is done at the `Expose an API` inside the newly registeded application.
+We then need to expose the api. This is done at the `Expose an API` in the menu to the left.
 Here we need to add the nessesary scopes of the application to allow for access to the api.
-When prompted for the `Application ID URI` select the default.
-We will add two scopes; scope names `access_as_user` and `User.Read`.
-Select `Admins and Users` under "Who can consent?".
+When adding a new scope we are prompted for the `Application ID URI`. Select the default.
+We will add two scopes with names:
+- `access_as_user`
+- `User.Read`.
+
+Select `Admins and Users` under "Who can consent?", and save.
 
 #### **Register client application**
-We will register a secound application for this to work. This time it is the client application.
+We will register a secound application, this time it is the client application.
+Go back to the `Azure Active Directory` by using the home link at the topp, or by once again opening the portal home with the same link used earlier.
+Select the tab `App registrations` from the menu to the left, located half way down the list.
+Register the new app with the `New Registration` button at the top. 
 Select a name, single tennant and no redirect uri.
+We are then redirected to the config of the new application.
 
 We will now registed the redirect uris.
-This is done under the `Authentication` tab.
-For running the application on localhost, add the redirect uri `http://localhost:3013/` and `http://localhost:3013/auth.html`.
+This is done under the `Authentication` tab located in the menu to the left.
+For running the application on localhost, add the redirect URIs `http://localhost:3013/` and `http://localhost:3013/auth.html`.
 When this is done, we need to allow for access token. Scroll down on the page and check the `Access token` checkbox under `Implicit grant`.
 Then change the supported account types from single tenant, to multitenant.
 
@@ -75,7 +80,6 @@ We then need to add API-permissions for the client application.
 Select the `API permissions` tab, and use the `Add a permission` button at the top. 
 Under `APIs my organization uses` select the API application created above and allow for `access_as_user` and `User.Read` permissions.
 When this is done, be shure to grant the permissions with the `Grant admin consent` button next to the `Add permissions` button.
-
 
 We then need to configure the token. Select the `Token configuration` tab. 
 Use the `Add groups claim` button to add the user groups as claims in the token.
@@ -96,7 +100,7 @@ The configuration is done in the `appsettings.json` file under `frontend/src/src
 The `apiUri` defines the location of the backend API. By following this guide, this will be at `http://localhost:5000`.
 
 The `AAD` defines the azure configuration. These values were configured in section [Azure configuration](###Azure-configuration).
-The Azure config values are explained in the `Azure configuration` section above.
+All of these values can be found in Azure under the two applications that are registered.
 - `ClientId` is the value of the client id of the client application registered.
 - `Authority` is composed of `https://login.microsoftonline.com/`, followed by the client application `TennantId`.
 - `RedirectUri` is the same as deffined in the client application. If the guide above is followed this should be `https://localhost:3013`.
@@ -106,11 +110,13 @@ The Azure config values are explained in the `Azure configuration` section above
 
 ### Backend config
 For the backend to run as it is suposed to, there needs to be a few changes done to the application settings.
-Under the `src` directory at `backend/src` there are two config files, the `appsettings.json` and the `appsettings.Development.json` files.
-The first is the config file for the application when running in production or compiled for release. The secound is used when the api is running in development. If the development config file is missing data, it will default to the values in the `appsettings.json` file.
+Under the `src` directory at `backend/src` the config file `appsettings.json` contains the backend configuration.
 
-The variable ``DatabaseConnectionString`` under ``DatabaseConfig`` needs to be altered to connect to the database configured. Such a connection string should be on this format: ``Host=<databaseHost>;Username=<username>;Password=<password>;Database=<databaseName>``.
-A database served on the local machine would give the connection string: ``Host=localhost;Username=postgres;Password=password;Database=fishfarm``. (Se [Database](##Database))
+The variable ``DatabaseConnectionString`` under ``DatabaseConfig`` needs to be altered to connect to the database configured. Such a connection string should be on this format:
+- ``Host=<databaseHost>;Username=<username>;Password=<password>;Database=<databaseName>``.
+
+A database served on the local machine would give the connection string:
+- ``Host=localhost;Username=postgres;Password=password;Database=fishfarm``. (Se [Database](##Database))
 
 The values of `AAD` is the azure configuration.
 These values comes from the API project defined under the [Azure config](###Azure-configuration) section.
@@ -120,7 +126,7 @@ These values comes from the API project defined under the [Azure config](###Azur
 
 ## Database
 The database can be served by installing Timescale on the development machine, or through docker.
-It is up to you what you with to use, but this tutorial is going to show how to do this with docker in a few easy steps.
+The application function irregardles of the database hosting option, but this tutorial is going to show how to do this with docker in a few easy steps.
 1. Create the docker container of timescale db
 (This creates the init the database and creates a superuser postgres with password "password", + exposes the default postgress port 5432)
 
@@ -137,16 +143,16 @@ It is up to you what you with to use, but this tutorial is going to show how to 
 
     `` docker exec -i timescaledb psql -U postgres -d fishfarm < database.sql ``
 
-    *NB! This command will  not work in powershell natively. I sugguest using "WLS" or "CMD" to run this command on windows. This is because the piping method "<" is not supported in powershell.*
+    *NB! FOR WINDOWS: This command will  not work in powershell natively. I sugguest using "WLS" or "CMD" to run this command in windows. This is because the piping method "<" is not supported in powershell.*
 
-When this is done, the database fishfarm should be available at `localhost` port `5432`, with the needed tables created.
+When this is done, the database fishfarm should be available at `localhost` port `5432`, with all tables created.
 
 To create a test database, repeat step 2 - 4 with the database name ``fishfarmtest`.
 
 ## Backend
-The backend application is located under the backend directory.
-It is developed using .Net version 3.1, and this is therefor needed to run the backend.
-To run the backend, run the commands given below when located in the `backend` directory of the project.
+The backend application is located under the ``backend/`` directory.
+It is developed using .Net version 3.1, and this is therefore needed to run the backend.
+To run the backend, run the commands given below when located in the `backend/` directory of the project.
 1. ``dotnet restore``
 2. ``dotnet watch --project src/ run``
 
@@ -154,16 +160,21 @@ This starts the development server of the backend, serving the GraphQL api with 
 
 The api also serves a web interface with endpoint documentation and interaction. This can be accessed at the `/playground` path, [http://localhost:5000/playground](http://localhost:5000/playground).
 
+NB! Remember not to exit the backend API runtime as this will close the api.
+
 
 ## Frontend
 
-The frontend application can be run locally with the react development server. For this, the Node and npm software is required.
-To run the development server, run the commands given below.
+ into the folder `frontend/src`.
+
+The frontend application is located under the `frontend/src/` directory. To compile or run in development, the Node and npm software is required.
+To run the development server, first open a terminal with current directory `frontend/src/` relativ to the project. When in this directory, run the commands given below to install package dependencies and start a development server.
 1. ``npm install --save``
 2. `` npm start ``
 
 When this is done, the frontend client is hosted localy at post `3013`, found at [http://localhost:3013](http://localhost:3013).
 
+NB! The server will automaticly start a new web tab in your browser with the correct port. 
 
 # Deploy in production
 The project deployment was accomplished through the use of docker.
