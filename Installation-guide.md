@@ -1,7 +1,7 @@
 # Program dependencies and requirements
 We list the required software for running this application, with links for where to download the software.
 ## .NET core 3.1
-The back end is buildt using .Net core version 3.1, and this is needed for running the application development server, and release compilation.
+The back end is built using .Net core version 3.1, and this is needed for running the application development server, and release compilation.
 The required software can be downloaded from [here](https://dotnet.microsoft.com/download/dotnet/current).
 ## Node
 Node is required for running the project front end. Development is done with the current (10.2020) lts version of node which, at the time of writing, version v12.19.0, with the package manager npm of version 6.14.8.
@@ -10,7 +10,7 @@ The required software can be downloaded from [here](https://nodejs.org/en/downlo
 TimescaleDB is the selected database for this project. It can be downloaded from [here](https://docs.timescale.com/latest/getting-started/installation/). It is recommended to run this through docker using the image: timescale/timescaledb:latest-pg12.
 
 ## Docker
-Docker is used for several aspects of the application. It is used for deployment of the application, as well as for running the database as this is convenient for development purposes. The docker web-page has all nessesary information for installation of docker on different systems, and use of docker. This can be found [here](https://www.docker.com/).
+Docker is used for several aspects of the application. It is used for deployment of the application, as well as for running the database as this is convenient for development purposes. The docker web-page has all necessary information for installation of docker on different systems, and use of docker. This can be found [here](https://www.docker.com/).
 
 ## Azure
 The project requires an azure account for configuring login through azure.
@@ -39,7 +39,7 @@ These groups must be of type ``security``, and the names are listed below.
 The Ids of these groups are needed in the configuration of the front end later in the configuration.
 
 #### **Users**
-For the application to be accessable, users must first be invited.
+For the application to be accessible, users must first be invited.
 Select the tab `Users` (To the left, right above groups), and create a new user with the `New user` button.
 Select the `Invite user` option and enter the name and email of the user.
 After this, the user groups needs to be added. Under `groups and roles` add groups to users.
@@ -54,7 +54,7 @@ This will be the API-application registration. Register a name, single tenant, a
 When the application i registered we are redirected to a new page for configuring this application.
 
 We then need to expose the api. This is done at the `Expose an API` in the menu to the left.
-Here we need to add the nessesary scopes of the application to allow for access to the api.
+Here we need to add the necessary scopes of the application to allow for access to the api.
 When adding a new scope we are prompted for the `Application ID URI`. Select the default.
 We will add two scopes with names:
 - `access_as_user`
@@ -63,14 +63,14 @@ We will add two scopes with names:
 Select `Admins and Users` under "Who can consent?", and save.
 
 #### **Register client application**
-We will register a secound application, this time it is the client application.
+We will register a second application, this time it is the client application.
 Go back to the `Azure Active Directory` by using the home link at the topp, or by once again opening the portal home with the same link used earlier.
 Select the tab `App registrations` from the menu to the left, located half way down the list.
 Register the new app with the `New Registration` button at the top. 
 Select a name, single tennant and no redirect uri.
 We are then redirected to the config of the new application.
 
-We will now registed the redirect uris.
+We will now register the redirect URIs.
 This is done under the `Authentication` tab located in the menu to the left.
 For running the application on localhost, add the redirect URIs `http://localhost:3013/` and `http://localhost:3013/auth.html`.
 When this is done, we need to allow for access token. Scroll down on the page and check the `Access token` checkbox under `Implicit grant`.
@@ -79,14 +79,14 @@ Then change the supported account types from single tenant, to multitenant.
 We then need to add API-permissions for the client application.
 Select the `API permissions` tab, and use the `Add a permission` button at the top. 
 Under `APIs my organization uses` select the API application created above and allow for `access_as_user` and `User.Read` permissions.
-When this is done, be shure to grant the permissions with the `Grant admin consent` button next to the `Add permissions` button.
+When this is done, be sure to grant the permissions with the `Grant admin consent` button next to the `Add permissions` button.
 
 We then need to configure the token. Select the `Token configuration` tab. 
 Use the `Add groups claim` button to add the user groups as claims in the token.
 Select `Security groups` and save.
 
 When this is done, all needed values for configuring Azure authentication is created.
-These will be refferences in the `Frontend config` and `Backend config` sections later.
+These will be references in the `Frontend config` and `Backend config` sections later.
 
 
 
@@ -103,13 +103,13 @@ The `AAD` defines the azure configuration. These values were configured in secti
 All of these values can be found in Azure under the two applications that are registered.
 - `ClientId` is the value of the client id of the client application registered.
 - `Authority` is composed of `https://login.microsoftonline.com/`, followed by the client application `TennantId`.
-- `RedirectUri` is the same as deffined in the client application. If the guide above is followed this should be `https://localhost:3013`.
+- `RedirectUri` is the same as defined in the client application. If the guide above is followed this should be `https://localhost:3013`.
 
 - `Scopes` should be a list of the registered API application from azure. In this case this is the `Application ID URI` of the API application, followed by the scopes `user.read` and `access_as_user`. An example of this is given here: `api://0ea5e8ad-2ac5-4ea4-bb39-74213a21e4f4/user.read`.
 
 
 ### Backend config
-For the backend to run as it is suposed to, there needs to be a few changes done to the application settings.
+For the backend to run as it is supposed to, there needs to be a few changes done to the application settings.
 Under the `src` directory at `backend/src` the config file `appsettings.json` contains the backend configuration.
 
 The variable ``DatabaseConnectionString`` under ``DatabaseConfig`` needs to be altered to connect to the database configured. Such a connection string should be on this format:
@@ -126,7 +126,7 @@ These values comes from the API project defined under the [Azure config](###Azur
 
 ## Database
 The database can be served by installing Timescale on the development machine, or through docker.
-The application function irregardles of the database hosting option, but this tutorial is going to show how to do this with docker in a few easy steps.
+The application function irregardless of the database hosting option, but this tutorial is going to show how to do this with docker in a few easy steps.
 1. Create the docker container of timescale db
 (This creates the init the database and creates a superuser postgres with password "password", + exposes the default postgress port 5432)
 
@@ -143,7 +143,7 @@ The application function irregardles of the database hosting option, but this tu
 
     `` docker exec -i timescaledb psql -U postgres -d fishfarm < database.sql ``
 
-    *NB! FOR WINDOWS: This command will  not work in powershell natively. I sugguest using "WLS" or "CMD" to run this command in windows. This is because the piping method "<" is not supported in powershell.*
+    *NB! FOR WINDOWS: This command will  not work in powershell natively. I suggest using "WLS" or "CMD" to run this command in windows. This is because the piping method "<" is not supported in powershell.*
 
 When this is done, the database fishfarm should be available at `localhost` port `5432`, with all tables created.
 
@@ -172,9 +172,9 @@ To run the development server, first open a terminal with current directory `fro
 1. ``npm install --save``
 2. `` npm start ``
 
-When this is done, the frontend client is hosted localy at post `3013`, found at [http://localhost:3013](http://localhost:3013).
+When this is done, the frontend client is hosted locally at post `3013`, found at [http://localhost:3013](http://localhost:3013).
 
-NB! The server will automaticly start a new web tab in your browser with the correct port. 
+NB! The server will automatically start a new web tab in your browser with the correct port. 
 
 # Deploy in production
 The project deployment was accomplished through the use of docker.
@@ -182,24 +182,24 @@ The project deployment was accomplished through the use of docker.
 ## Configure
 ### Azure
 The azure config is the same as in the development configuration, without the exception of the return path.
-The return uri must be configured for the system where the project is deployed. Se [Register API application](####Register-API-application) under dev config for how to do this.
+The return URI must be configured for the system where the project is deployed. Se [Register API application](####Register-API-application) under dev config for how to do this.
 
 ### Nginx
 The frontend is served with nginx and docker. The configuration of nginx is done through one of the two ``.conf`` files in the ``nginx`` directory.
-The ``nginx.localhost.conf`` adds a nginx configuration for serving the react frontend over http.
-The ``nginx.prod.conf``configures nginx to serve the frontend client over https, and thus needs the correct ssl certificates that we do not supply here.
+The ``nginx.localhost.conf`` adds a nginx configuration for serving the react frontend over HTTP.
+The ``nginx.prod.conf``configures nginx to serve the frontend client over HTTPS, and thus needs the correct SSL certificates that we do not supply here.
 
 ### Backend and frontend
 The frontend and backend applications need to be configured in the same way as for deploying in development. The backend configuration is done through the ``appsettings.json`` file under ``./backend/src``, and the frontend is configured as in development.
 Check this [here](##Configuration).
 
 ### Docker
-For configuration of the created docker images, the two dockerfiles can be configured, but this is not nessesary.
+For configuration of the created docker images, the two dockerfiles can be configured, but this is not necessary.
 The creation and start of the containers are configured with the ``docker-compose.yml`` file at root level.
 
-The frontend docker image compositioin can be configured as `Dockerfile.frontend.prod` under the `frontend/` directory.
+The frontend docker image composition can be configured as `Dockerfile.frontend.prod` under the `frontend/` directory.
 
-The backend docker image compositioin can be configured as `Dockerfile.backend.prod` under the `backend/` directory.
+The backend docker image composition can be configured as `Dockerfile.backend.prod` under the `backend/` directory.
 
 With the current configuration the frontend will be served with nginx at port 3013, and the backend will be served at port 3014.
 
@@ -239,4 +239,4 @@ To test the application, there were created a python script for populating the d
 This is done with a python script located under the `backend/scripts/metadata` directory.
 The data files for the script to run is supplied in the `data` sub-directory.
 The python dependencies are defined in the `requirements.txt` file.
-Running the `insert_metadata.py` script then automaticaly populates the database with metadata.
+Running the `insert_metadata.py` script then automatically populates the database with metadata.
