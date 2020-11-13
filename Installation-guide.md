@@ -191,7 +191,7 @@ The ``nginx.prod.conf``configures nginx to serve the front end client over HTTPS
 
 ### Back end and front end
 The front end and back end applications need to be configured in the same way as for deploying in development. The back end configuration is done through the ``appsettings.json`` file under ``./backend/src``, and the front end is configured as in development.
-Check this [here](##Configuration).
+Check this in the [Configuration section](##Configuration).
 
 ### Docker
 For configuration of the created docker images, the two dockerfiles can be configured, however this is not necessary.
