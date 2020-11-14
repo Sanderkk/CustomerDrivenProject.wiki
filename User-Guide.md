@@ -4,9 +4,9 @@ A. Log in by clicking the “Sign In” button shown in  Figure 1 and filling in
 
 B. If you have Two Factor Authentication (2FA) set up on your Microsoft account, you will be prompted to a screen like in Figure 2. You may click the button “Next” or “Neste” and proceed with the instruction on the screen for signing in.
 
-![Sign in](/images/sign_in.PNG)
+![Sign in](/docs/images/sign_in.PNG)
 
-![2FA](/images/login_2fa.PNG)
+![2FA](/docs/images/login_2fa.PNG)
 
 ## Researcher
 ### 1. Add a New Dashboard
@@ -19,6 +19,6 @@ C. You will be prompted to a new screen, as shown in Figure 4, which is the scre
 
 D. A new dashboard is created and can be viewed by navigating to the dashboard tab in the navigation bar, as described in step A above.
 
-![Add a new dashboard 1](/images/dashboard_empty.PNG)
+![Add a new dashboard 1](/docs/images/dashboard_empty.PNG)
 
-![Add a new dashboard 2](/images/dashboard_add_new.PNG)
+![Add a new dashboard 2](/docs/images/dashboard_add_new.PNG)
