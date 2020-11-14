@@ -115,4 +115,24 @@ D. Click the “Velg fil” button next to “Config file:” in the red square 
 
 E. Click the “Upload” button, marked as 3 with orange outline in Figure 13, to upload the data. A feedback message will appear below the “Upload” button, showing whether the operation succeeded or failed.
 
+![Upload data](/docs/images/admin_upload.PNG)
+Figure 13
 
+### 4. Sign Out of the System
+
+You can sign out of the system by hovering on your name in the navigation bar, marked as 1 with red outline in Figure 14, and clicking the “Sign out” button marked as 2 with green outline. This can be done from any of the screens. 
+
+![Sign out](/docs/images/logout.png)
+Figure 14
+
+## Customer
+
+### Visualize a dashboard
+
+Log in to the system as explained in the “Log in to the System” section. This will prompt you to a screen similar to Figure 15, with all the available dashboards. By clicking on the desidered dashboard button, a new screen similar to Figure 16 will appear. Information about this dashboard and the graphs will be available at this page.
+
+![All customer's dashboards](/docs/images/customer_all_dashboards.png)
+Figure 15
+
+![Chosen customer dashboard](/docs/images/customer_dashboard.PNG)
+Figure 16
