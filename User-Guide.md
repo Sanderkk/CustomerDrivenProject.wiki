@@ -52,3 +52,16 @@ Figure 6
 
 ![Metadata new cell](/docs/images/dashboard_created_metadata.PNG)
 Figure 7
+
+### 3. Cell Operations
+
+A. Navigate to the dashboard tab as described in step A of “2. Add a new Dashboard” section. Enter the dashboard for which you want to perform cell operations. 
+
+B. Hover over the “cog” icon on the top right of the desidered cell. This will show three options, as shown in Figure 8.
+ 
+C. To edit a cell, press the “Edit graph” button marked as 2 with green outline in Figure 8. Clicking the button redirects you to the same screen as shown in Figure 5. You can thereafter modify the cell. The changes are saved when you click the “Save Cell” button, marked as 6 with red outline in Figure 5.
+ 
+D. To view the sensor's metadata for that cell, click the “Metadata” button marked as 3 with red outline in Figure 8. A pop-up with metadata appears, as shown in Figure 9.
+
+E. To delete a cell, click the “Delete” button marked as 4 with orange outline, shown in Figure 8.
+
