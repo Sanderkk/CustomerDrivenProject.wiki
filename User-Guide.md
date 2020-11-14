@@ -33,7 +33,7 @@ A. To add a cell to a given dashboard, navigate to the dashboard tab as describe
 
 B. Click on the “Add Cell” button marked as 7 with red outline, shown in Figure 4, to create a new cell. 
 
-C. To add a sensor to the cell, select a sensor type and sensor number in the checkboxes shown in Figure  6. This is marked as 1 with green outline and 2 with orange outline in Figure 5. 
+C. To add a sensor to the cell, select a sensor type and sensor number in the checkboxes shown in Figure  5. This is marked as 1 with green outline and 2 with orange outline in Figure 5. 
 
 D. (optional) Repeat step C for each sensor you want to add to the cell.
 
