@@ -4,9 +4,11 @@ A. Log in by clicking the “Sign In” button shown in  Figure 1 and filling in
 
 B. If you have Two Factor Authentication (2FA) set up on your Microsoft account, you will be prompted to a screen like in Figure 2. You may click the button “Next” or “Neste” and proceed with the instruction on the screen for signing in.
 
-![Sign in](/docs/images/sign_in.PNG)
+
+
+![Sign in](/docs/images/user_guide/sign_in.PNG)
 Figure 1
-![2FA](/docs/images/login_2fa.PNG)
+![2FA](/docs/images/user_guide/login_2fa.PNG)
 Figure 2
 
 ## Researcher
