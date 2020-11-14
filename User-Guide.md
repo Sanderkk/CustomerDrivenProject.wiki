@@ -65,3 +65,54 @@ D. To view the sensor's metadata for that cell, click the “Metadata” button 
 
 E. To delete a cell, click the “Delete” button marked as 4 with orange outline, shown in Figure 8.
 
+![Created Dashboard Options](/docs/images/dashboard_created_options.png)
+Figure 8
+
+![Created Dashboard Metadata](/docs/images/dashboard_created_metadata.PNG)
+Figure 9
+
+## Engineer
+
+### 1. Edit Metadata of a Sensor
+A. Navigate to the admin page by clicking “Admin Page” in the navigation bar.
+
+B. Navigate to the metadata tab by clicking the “Metadata” tab marked as 1 with brown outline in Figure 10.
+
+C. Type the sensor number in the textbox ,marked as 2 with a green outline in  Figure 10, and click the adjacent “Search” button. Autocomplete will assist you in finding the right sensor.
+
+D. A form, like the one marked 3 with blue outline in Figure 10, containing metadata for that sensor will appear. Select and edit some of the fields. The calendar pop-up, shown in Figure 6, will appear when editing dates.
+
+E. Click the “Save” button, marked as 4 with orange outline in Figure 10, to update the metadata for that sensor.
+
+![Edit Metadata](/docs/images/admin_edit_metadata.PNG)
+Figure 10
+
+### 2. Add a New Sensor to the System
+
+A. Navigate to the metadata tab by following steps A and B of the “5. Edit Metadata of a Sensor” section.
+
+B. Write the number of the new sensor in the search field, marked as 1 with dark blue outline in Figure 11. When clicking the adjacent “Search” button, and the sensor number is not registered in the database, the card shown in Figure 11 appears. If you want to add a new sensor, click the button “Yes”, marked as 2 with purple outline.This will make an empty form appear, marked as 5 with red outline in Figure 12.
+
+C. Fill out the form with metadata for the new sensor. The required fields are marked with a red star.
+
+D. Save the new sensor by clicking the button “Save” marked as 6 with orange outline in Figure 12.
+
+![Add Metadata 1](/docs/images/admin_new_metadata.PNG)
+Figure 11
+
+![Add metadata 2](/docs/images/admin_edit_new_metadata_updated.png)
+Figure 12
+
+### 3. Upload Sensor Data to Existing Sensors
+
+A. Navigate to the admin page by clicking “Admin Page” in the navigation bar. A screen as shown in Figure 13 will appear.
+
+B. Make sure you are on the “Upload data” tab. If not, press on the “Upload data” tab marked as 1 with a green outline in Figure 13. 
+
+C. Click the “Velg fil” button next to “Data file:” in the red square marked as 2 in Figure 13 and select the data file you want to upload from your computer.
+
+D. Click the “Velg fil” button next to “Config file:” in the red square marked as 2 in Figure 13, and select the config file you want to use. The config file is a JSON file used to parse the data file. An example of a config file is shown in backend -> services -> parser -> metaocean.json in the GitHub project.
+
+E. Click the “Upload” button, marked as 3 with orange outline in Figure 13, to upload the data. A feedback message will appear below the “Upload” button, showing whether the operation succeeded or failed.
+
+
