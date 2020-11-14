@@ -92,11 +92,11 @@ Figure 10
 
 A. Navigate to the metadata tab by following steps A and B of the “5. Edit Metadata of a Sensor” section.
 
-B. Write the number of the new sensor in the search field, marked as 1 with dark blue outline in Figure 11. When clicking the adjacent “Search” button, and the sensor number is not registered in the database, the card shown in Figure 11 appears. If you want to add a new sensor, click the button “Yes”, marked as 2 with purple outline.This will make an empty form appear, marked as 5 with red outline in Figure 12.
+B. Write the number of the new sensor in the search field, marked as 1 with dark blue outline in Figure 11. When clicking the adjacent “Search” button, and the sensor number is not registered in the database, the card shown in Figure 11 appears. If you want to add a new sensor, click the button “Yes”, marked as 2 with purple outline.This will make an empty form appear, marked as 3 with red outline in Figure 12.
 
 C. Fill out the form with metadata for the new sensor. The required fields are marked with a red star.
 
-D. Save the new sensor by clicking the button “Save” marked as 6 with orange outline in Figure 12.
+D. Save the new sensor by clicking the button “Save” marked as 4 with orange outline in Figure 12.
 
 ![Add Metadata 1](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/admin_new_metadata.PNG)
 Figure 11
