@@ -7,7 +7,7 @@ B. If you have Two Factor Authentication (2FA) set up on your Microsoft account,
 
 ![Sign in](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/sign_in.PNG)
 Figure 1
-![2FA](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/login_2fa.png)
+![2FA](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/login_2fa.PNG)
 Figure 2
 
 ## Researcher
@@ -21,10 +21,10 @@ C. You will be prompted to a new screen, as shown in Figure 4, which is the scre
 
 D. A new dashboard is created and can be viewed by navigating to the dashboard tab in the navigation bar, as described in step A above.
 
-![Add a new dashboard 1](/docs/images/dashboard_empty.PNG)
+![Add a new dashboard 1](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/dashboard_empty.PNG)
 Figure 3
 
-![Add a new dashboard 2](/docs/images/dashboard_add_new.PNG)
+![Add a new dashboard 2](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/dashboard_add_new.PNG)
 Figure 4
 
 ### 2. Add a New Cell to a Dashboard
@@ -45,13 +45,13 @@ G. Metadata for the sensors in the cell can be viewed by clicking the “View Me
 
 H. To add the cell to the dashboard, press the “Save Cell” button marked as 6 with red outline in Figure 5.
 
-![Add Cell](/docs/images/cell_edit_double_filled.PNG)
+![Add Cell](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/cell_edit_double_filled.PNG)
 Figure 5
 
-![Date widget](/docs/images/cell_dato_object.PNG)
+![Date widget](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/cell_dato_object.PNG)
 Figure 6
 
-![Metadata new cell](/docs/images/dashboard_created_metadata.PNG)
+![Metadata new cell](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/dashboard_created_metadata.PNG)
 Figure 7
 
 ### 3. Cell Operations
@@ -66,10 +66,10 @@ D. To view the sensor's metadata for that cell, click the “Metadata” button 
 
 E. To delete a cell, click the “Delete” button marked as 4 with orange outline, shown in Figure 8.
 
-![Created Dashboard Options](/docs/images/dashboard_created_options.png)
+![Created Dashboard Options](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/dashboard_created_options.png)
 Figure 8
 
-![Created Dashboard Metadata](/docs/images/dashboard_created_metadata.PNG)
+![Created Dashboard Metadata](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/dashboard_created_metadata.PNG)
 Figure 9
 
 ## Engineer
@@ -85,7 +85,7 @@ D. A form, like the one marked 3 with blue outline in Figure 10, containing meta
 
 E. Click the “Save” button, marked as 4 with orange outline in Figure 10, to update the metadata for that sensor.
 
-![Edit Metadata](/docs/images/admin_edit_metadata.PNG)
+![Edit Metadata](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/admin_edit_metadata.PNG)
 Figure 10
 
 ### 2. Add a New Sensor to the System
@@ -98,10 +98,10 @@ C. Fill out the form with metadata for the new sensor. The required fields are m
 
 D. Save the new sensor by clicking the button “Save” marked as 6 with orange outline in Figure 12.
 
-![Add Metadata 1](/docs/images/admin_new_metadata.PNG)
+![Add Metadata 1](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/admin_new_metadata.PNG)
 Figure 11
 
-![Add metadata 2](/docs/images/admin_edit_new_metadata_updated.png)
+![Add metadata 2](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/admin_edit_new_metadata_updated.png)
 Figure 12
 
 ### 3. Upload Sensor Data to Existing Sensors
@@ -116,14 +116,14 @@ D. Click the “Velg fil” button next to “Config file:” in the red square 
 
 E. Click the “Upload” button, marked as 3 with orange outline in Figure 13, to upload the data. A feedback message will appear below the “Upload” button, showing whether the operation succeeded or failed.
 
-![Upload data](/docs/images/admin_upload.PNG)
+![Upload data](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/admin_upload.PNG)
 Figure 13
 
 ### 4. Sign Out of the System
 
 You can sign out of the system by hovering on your name in the navigation bar, marked as 1 with red outline in Figure 14, and clicking the “Sign out” button marked as 2 with green outline. This can be done from any of the screens. 
 
-![Sign out](/docs/images/logout.png)
+![Sign out](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/logout.png)
 Figure 14
 
 ## Customer
@@ -132,8 +132,8 @@ Figure 14
 
 Log in to the system as explained in the “Log in to the System” section. This will prompt you to a screen similar to Figure 15, with all the available dashboards. By clicking on the desidered dashboard button, a new screen similar to Figure 16 will appear. Information about this dashboard and the graphs will be available at this page.
 
-![All customer's dashboards](/docs/images/customer_all_dashboards.png)
+![All customer's dashboards](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/customer_all_dashboards.png)
 Figure 15
 
-![Chosen customer dashboard](/docs/images/customer_dashboard.PNG)
+![Chosen customer dashboard](https://github.com/Sanderkk/CustomerDrivenProject/blob/dev/docs/images/user_guide/customer_dashboard.PNG)
 Figure 16
