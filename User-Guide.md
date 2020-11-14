@@ -7,8 +7,10 @@ B. If you have Two Factor Authentication (2FA) set up on your Microsoft account,
 
 
 ![Sign in](/docs/images/user_guide/sign_in.PNG)
+Format: ![Alt Text](url)
 Figure 1
 ![2FA](/docs/images/user_guide/login_2fa.PNG)
+Format: ![Alt Text](url)
 Figure 2
 
 ## Researcher
