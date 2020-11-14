@@ -18,3 +18,7 @@ B. Click the “Create Dashboard” button 2a for creating a new dashboard. When
 C. You will be prompted to a new screen, as shown in Figure 4, which is the screen for creating a new dashboard. The dashboard title and description can be changed by editing the text fields marked with 3 and 4, and changes can be saved by clicking on the “Save” button marked with 6 and a purple outline.
 
 D. A new dashboard is created and can be viewed by navigating to the dashboard tab in the navigation bar, as described in step A above.
+
+![Add a new dashboard 1](/images/dashboard_empty.PNG)
+
+![Add a new dashboard 2](/images/dashboard_add_new.PNG)
