@@ -1,3 +1,4 @@
+# User Guide
 ## Log in to the System
 A. Log in by clicking the “Sign In” button shown in  Figure 1 and filling in your credentials. You need to be granted access to log into the system. If you do not have access, contact your IT administrator.
 
