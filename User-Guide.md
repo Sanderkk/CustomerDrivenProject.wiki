@@ -5,8 +5,9 @@ A. Log in by clicking the “Sign In” button shown in  Figure 1 and filling in
 B. If you have Two Factor Authentication (2FA) set up on your Microsoft account, you will be prompted to a screen like in Figure 2. You may click the button “Next” or “Neste” and proceed with the instruction on the screen for signing in.
 
 ![Sign in](/docs/images/sign_in.PNG)
-
+Figure 1
 ![2FA](/docs/images/login_2fa.PNG)
+Figure 2
 
 ## Researcher
 ### 1. Add a New Dashboard
@@ -20,5 +21,34 @@ C. You will be prompted to a new screen, as shown in Figure 4, which is the scre
 D. A new dashboard is created and can be viewed by navigating to the dashboard tab in the navigation bar, as described in step A above.
 
 ![Add a new dashboard 1](/docs/images/dashboard_empty.PNG)
+Figure 3
 
 ![Add a new dashboard 2](/docs/images/dashboard_add_new.PNG)
+Figure 4
+
+### 2. Add a New Cell to a Dashboard
+
+A. To add a cell to a given dashboard, navigate to the dashboard tab as described in step A of “2. Add a new Dashboard” section and select a dashboard by clicking on it.
+
+B. Click on the “Add Cell” button marked as 7 with red outline, shown in Figure 4, to create a new cell. 
+
+C. To add a sensor to the cell, select a sensor type and sensor number in the checkboxes shown in Figure  6. This is marked as 1 with green outline and 2 with orange outline in Figure 5. 
+
+D. (optional) Repeat step C for each sensor you want to add to the cell.
+
+E. Thereafter, click the object marked as 3 with a red outline in Figure 5 to show the calendar pop-up, shown in Figure 6. Select the wanted time interval by clicking the start and end date.
+
+F. Graph options can be added to the cell by filling the form marked as 4 with purple outline in Figure 5. 
+
+G. Metadata for the sensors in the cell can be viewed by clicking the “View Metadata” button marked as 5 with pink outline in Figure 5. A new popup screen appears, as shown in Figure 7.
+
+H. To add the cell to the dashboard, press the “Save Cell” button marked as 6 with red outline in Figure 5.
+
+![Add Cell](/docs/images/cell_edit_double_filled.PNG)
+Figure 5
+
+![Date widget](/docs/images/cell_dato_object.PNG)
+Figure 6
+
+![Metadata new cell](/docs/images/dashboard_created_metadata.PNG)
+Figure 7
